@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Triumphant Word — Daily Verses & Prayers</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Triumphant Word — scripture, daily prayers, devotionals and resources to deepen your walk with God." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Triumphant Word</h1>
+        <p class="tag">Daily Bible verses • Powerful prayers • Grow in Christ</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="favoritesBtn" class="icon-btn" aria-label="View favorites">★ Favorites</button>
+        <button id="subscribeBtn" class="btn">Subscribe</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h2>Encounter God — one verse at a time</h2>
+      <p class="lead">Scripture nourishes the heart. Start your day with the Verse of the Day and a short prayer.</p>
+      <div class="hero-cta">
+        <button id="todayVerseBtn" class="btn">Verse of the Day</button>
+        <a href="#prayers" class="btn outline">Daily Prayers</a>
+      </div>
+    </section>
+
+    <!-- Verse of the Day -->
+    <section id="verseOfDay" class="panel">
+      <h3>Verse of the Day</h3>
+      <div id="voday" class="verse-card" role="article" aria-live="polite">
+        <p class="verse-text">Loading verse…</p>
+        <p class="verse-ref"></p>
+        <div class="verse-actions">
+          <button id="favToday" class="btn small">Save</button>
+          <button id="shareToday" class="btn small outline">Share</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verse Slider -->
+    <section class="panel">
+      <h3>Verse Slider — meditate</h3>
+      <div id="slider" class="slider">
+        <button id="prevSlide" class="slide-nav">◀</button>
+        <div class="slides" id="slidesContainer" aria-live="polite"></div>
+        <button id="nextSlide" class="slide-nav">▶</button>
+      </div>
+      <div class="slider-controls">
+        <label>
+          Speed
+          <input id="sliderSpeed" type="range" min="2000" max="8000" step="500" value="4000">
+        </label>
+        <label><input id="autoplay" type="checkbox" checked> Autoplay</label>
+      </div>
+    </section>
+
+    <!-- Search / Lookup -->
+    <section class="panel">
+      <h3>Search Scripture</h3>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Search words, book, or reference (e.g. 'love', 'John')" />
+        <button id="searchBtn" class="btn">Search</button>
+      </div>
+      <ul id="searchResults" class="results"></ul>
+    </section>
+
+    <!-- Daily Prayers -->
+    <section id="prayers" class="panel">
+      <h3>Daily Prayers</h3>
+      <div id="prayersList" class="prayers-list"></div>
+      <button id="morePrayers" class="btn outline">Load more prayers</button>
+    </section>
+
+    <!-- Prayer Request Form -->
+    <section class="panel">
+      <h3>Prayer Request</h3>
+      <form id="prayerForm" class="prayer-form" aria-label="Submit a prayer request">
+        <label>
+          Your name (optional)
+          <input name="name" id="prayerName" placeholder="Your name" />
+        </label>
+        <label>
+          Request
+          <textarea id="prayerText" required placeholder="Write your prayer request..."></textarea>
+        </label>
+        <label>
+          Share publicly?
+          <select id="prayerPublic">
+            <option value="no">Private (only you)</option>
+            <option value="yes">Share on prayers list</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Submit Prayer</button>
+          <button id="printPrayer" type="button" class="btn outline">Print / Save</button>
+        </div>
+        <p id="prayerMsg" class="muted"></p>
+      </form>
+    </section>
+
+    <!-- Favorites modal -->
+    <div id="favoritesModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" id="closeFav">✕</button>
+        <h4>Your Saved Verses</h4>
+        <ul id="favoritesList" class="results"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© <span id="year"></span> Triumphant Word — built for the glory of God</small>
+      <small><a href="#" id="credits">About</a></small>
+    </div>
+  </footer>
+
+  <!-- Data files + script -->
+  <script>
+    // small bootstrap: set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+:root{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --accent1:#6a11cb;
+  --accent2:#2575fc;
+  --muted:#666;
+  --glass: rgba(255,255,255,0.7);
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#eef3ff);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--maxw);margin:0 auto;padding:1rem}
+.site-header{padding:1rem 0;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand h1{margin:0;font-size:1.25rem}
+.brand .tag{opacity:0.9;font-size:0.9rem}
+.header-actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+.btn{background:#fff;color:var(--accent2);padding:.6rem .9rem;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+.btn:hover{opacity:.95;transform:translateY(-1px)}
+.btn.outline{background:transparent;border:1px solid rgba(0,0,0,0.08);color:#222}
+.lead{opacity:0.95;margin:.5rem 0 1rem}
+.hero{padding:2rem 0;text-align:center}
+.panel{background:var(--card);padding:1rem;margin:1rem 0;border-radius:12px;box-shadow:0 6px 18px rgba(30,40,60,0.06)}
+.verse-card{padding:1rem;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbff);box-shadow:0 6px 14px rgba(20,30,50,0.04)}
+.verse-text{font-size:1.1rem;margin:0 0.5rem 0.5rem;color:#0b2545}
+.verse-ref{font-weight:700;color:var(--accent1);margin:0.25rem 0}
+.verse-actions{display:flex;gap:.5rem}
+.slider{display:flex;align-items:center;gap:.5rem;overflow:hidden}
+.slide-nav{background:transparent;border:1px solid #ddd;padding:.5rem;border-radius:6px;cursor:pointer}
+.slides{flex:1;display:flex;gap:.75rem;overflow:hidden;padding:0.5rem}
+.slide{min-width:220px;background:linear-gradient(180deg,#fff,#f7fbff);border-radius:10px;padding:0.8rem;box-shadow:0 6px 12px rgba(20,30,50,0.05)}
+.search-row{display:flex;gap:.5rem}
+.search-row input{flex:1;padding:.6rem;border:1px solid #eee;border-radius:8px}
+.results{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.results li{padding:.6rem;border-radius:8px;border:1px solid #f0f0f5;background:#fff}
+.prayers-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem}
+.prayer-card{padding:.8rem;border-radius:8px;background:linear-gradient(180deg,#fff,#fcfffb);box-shadow:0 4px 12px rgba(10,20,60,0.03)}
+.prayer-form label{display:block;margin:0.5rem 0}
+.prayer-form input, .prayer-form textarea, .prayer-form select{width:100%;padding:.5rem;border-radius:6px;border:1px solid #e8e8ef}
+.form-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.muted{color:var(--muted);font-size:.9rem}
+.site-footer{padding:1.2rem 0;text-align:center;color:#334}
+.footer-inner{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.5);z-index:2000;align-items:center;justify-content:center}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:#fff;padding:1rem;border-radius:10px;width:90%;max-width:520px;position:relative}
+.modal-close{position:absolute;right:.6rem;top:.4rem;background:transparent;border:none;font-size:1.1rem}
+@media (max-width:700px){
+  .header-inner{flex-direction:column;align-items:flex-start}
+  .slides{gap:.5rem}
+}
